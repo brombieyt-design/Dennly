@@ -1,0 +1,285 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+
+:root {
+    --bg-dark: #07080A;
+    --accent-gold: #D4AF37;
+    --accent-gold-soft: rgba(212, 175, 55, 0.2);
+    --text-primary: #F5F5F7;
+    --text-secondary: rgba(245, 245, 247, 0.6);
+    --glass-bg: rgba(15, 15, 18, 0.7);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* Atmospheric Background System */
+#app-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: linear-gradient(180deg, #0f1014 0%, #000000 100%);
+    transition: all 2s ease;
+}
+
+#app-bg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.bg-fajr {
+    background: linear-gradient(180deg, #1e2a3a 0%, #07080a 100%) !important;
+}
+
+.bg-dhuhr {
+    background: linear-gradient(180deg, #2c3e50 0%, #07080a 100%) !important;
+}
+
+.bg-asr {
+    background: linear-gradient(180deg, #3a2a1a 0%, #07080a 100%) !important;
+}
+
+.bg-maghrib {
+    background: linear-gradient(180deg, #2c1a1a 0%, #07080a 100%) !important;
+}
+
+.bg-isha {
+    background: linear-gradient(180deg, #0a0a0f 0%, #000000 100%) !important;
+}
+
+/* View Management */
+#app {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.view {
+    flex: 1;
+    display: none;
+    flex-direction: column;
+    padding: 60px 24px 20px;
+    overflow-y: auto;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.view.active {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Typography */
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+    font-size: 2.2rem;
+    letter-spacing: -0.5px;
+    margin-bottom: 24px;
+    background: linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0.7) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    margin-top: -16px;
+    margin-bottom: 30px;
+}
+
+/* Home Section */
+.sanctuary-card {
+    position: relative;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 30px;
+    margin-bottom: 24px;
+    overflow: hidden;
+}
+
+.sanctuary-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 0%, rgba(255, 255, 255, 0.02) 100%);
+    pointer-events: none;
+}
+
+.hero-stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.next-prayer-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--accent-gold);
+    margin-bottom: 4px;
+}
+
+.next-prayer-time {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+/* Prayer List */
+.prayer-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 4px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.prayer-item:last-child {
+    border-bottom: none;
+}
+
+.prayer-name {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 1.1rem;
+}
+
+.prayer-time {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    color: var(--text-secondary);
+}
+
+.prayer-item.active {
+    color: var(--accent-gold);
+}
+
+/* Settings Modal */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    display: none;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 2000;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    width: 100%;
+    max-width: 500px;
+    background: #121214;
+    border-top-left-radius: 32px;
+    border-top-right-radius: 32px;
+    padding: 40px 24px calc(40px + var(--safe-bottom));
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal.active .modal-content {
+    transform: translateY(0);
+}
+
+.setting-group {
+    margin-bottom: 30px;
+}
+
+.setting-label {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+select,
+input {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 14px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+/* Bottom Nav Redesign */
+.bottom-nav {
+    height: calc(75px + var(--safe-bottom));
+    background: rgba(7, 8, 10, 0.8);
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    border-top: 1px solid var(--glass-border);
+    display: flex;
+    justify-content: space-around;
+    padding-bottom: var(--safe-bottom);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 20%;
+    color: var(--text-secondary);
+    font-size: 0.65rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active {
+    color: var(--accent-gold);
+}
+
+.nav-icon {
+    font-size: 1.5rem;
+    margin-bottom: 3px;
+    transition: transform 0.3s ease;
+}
+
+.nav-item.active .nav-icon {
+    transform: translateY(-2px);
+}

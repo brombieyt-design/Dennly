@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Deenly</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/adhan@4.4.2/dist/Adhan.min.js"></script>
+</head>
+
+<body>
+    <div id="app-bg"></div>
+
+    <div id="app">
+        <!-- Home View -->
+        <div id="home" class="view active">
+            <h1 id="greeting">Peace be upon you</h1>
+            <p class="subtitle" id="islamic-date">Loading date...</p>
+
+            <div class="sanctuary-card">
+                <div class="next-prayer-label">Next Prayer</div>
+                <div class="hero-stats">
+                    <div>
+                        <div id="next-prayer-name" class="next-prayer-time"
+                            style="font-size: 2.5rem; margin-bottom: 8px;">---</div>
+                        <p id="time-to-next">Calculating...</p>
+                    </div>
+                    <div id="next-prayer-time-display" class="next-prayer-time">--:--</div>
+                </div>
+            </div>
+
+            <div class="sanctuary-card" style="padding: 24px;">
+                <h2 style="font-size: 1rem; margin-bottom: 12px; font-weight: 500;">Daily Verse</h2>
+                <p style="font-style: italic; color: var(--text-primary);">"Indeed, with hardship [will be] ease."</p>
+                <p style="font-size: 0.7rem; margin-top: 8px; color: var(--accent-gold);">Surah Ash-Sharh 94:6</p>
+            </div>
+        </div>
+
+        <!-- Prayer View -->
+        <div id="prayer" class="view">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <h1>Sanctuary</h1>
+                <button id="open-settings"
+                    style="background: var(--glass-bg); border: 1px solid var(--glass-border); padding: 8px 12px; border-radius: 12px; color: var(--text-secondary); font-size: 1.2rem; cursor: pointer;">⚙️</button>
+            </div>
+            <p class="subtitle">Prayer times for your location</p>
+
+            <div class="sanctuary-card" id="prayer-list" style="padding: 10px 24px;">
+                <!-- List injected by JS -->
+            </div>
+        </div>
+
+        <!-- Focus View -->
+        <div id="focus" class="view" style="justify-content: center; align-items: center; text-align: center;">
+            <h1 style="margin-bottom: 8px;">Deep Focus</h1>
+            <p class="subtitle">Detach from distractions</p>
+
+            <div style="position: relative; margin: 40px 0;">
+                <div id="focus-progress-circle"
+                    style="position: absolute; top: -10px; left: -10px; right: -10px; bottom: -10px; border-radius: 50%; border: 2px solid rgba(212, 175, 55, 0.1);">
+                </div>
+                <div class="timer-display" id="timer-display"
+                    style="font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 300;">25:00</div>
+            </div>
+
+            <button id="start-focus"
+                style="background: var(--accent-gold); color: black; border: none; padding: 18px 60px; border-radius: 40px; font-weight: 600; font-size: 1rem; letter-spacing: 1px; cursor: pointer; transition: all 0.3s ease;">START
+                SESSION</button>
+        </div>
+
+        <!-- Qibla View -->
+        <div id="qibla" class="view">
+            <h1>Qibla</h1>
+            <p class="subtitle">Facing the Kaaba</p>
+            <div class="compass-container">
+                <div class="compass" id="compass-ui">
+                    <svg viewBox="0 0 100 100" class="compass-dial">
+                        <circle cx="50" cy="50" r="48" fill="none" stroke="var(--glass-border)" stroke-width="1" />
+                        <path d="M50 10 L50 90 M10 50 L90 50" stroke="rgba(255,255,255,0.05)" stroke-width="0.5" />
+                    </svg>
+                    <div id="qibla-arrow" class="compass-arrow" style="height: 120px;">
+                        <div
+                            style="width: 100%; height: 20px; background: var(--accent-gold); border-radius: 10px; box-shadow: 0 0 15px var(--accent-gold);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <h2 style="font-family: 'Playfair Display'; font-size: 1.8rem;">Settings</h2>
+                    <button id="close-settings"
+                        style="background: none; border: none; font-size: 1.5rem; color: var(--text-secondary);">×</button>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Calculation Method</label>
+                    <select id="calc-method">
+                        <option value="MuslimWorldLeague">Muslim World League (Europe)</option>
+                        <option value="IslamicSocietyOfNorthAmerica">ISNA (North America)</option>
+                        <option value="Karachi">Karachi (South Asia)</option>
+                        <option value="UmmAlQura">Umm al-Qura (Saudi Arabia)</option>
+                        <option value="Dubai">Dubai</option>
+                        <option value="Singapore">Singapore</option>
+                    </select>
+                </div>
+
+                <div class="setting-group">
+                    <label class="setting-label">Manual Tuning (Offsets in min)</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <span style="font-size: 0.7rem;">Fajr</span>
+                            <input type="number" id="tune-fajr" value="0">
+                        </div>
+                        <div>
+                            <span style="font-size: 0.7rem;">Maghrib</span>
+                            <input type="number" id="tune-maghrib" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <button id="save-settings"
+                    style="width: 100%; background: var(--accent-gold); color: black; border: none; padding: 16px; border-radius: 14px; font-weight: 600; cursor: pointer; margin-top: 10px;">SAVE
+                    CHANGES</button>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <div class="nav-item active" data-view="home">
+                <span class="nav-icon">✨</span>
+                <span>Sanctuary</span>
+            </div>
+            <div class="nav-item" data-view="prayer">
+                <span class="nav-icon">🌙</span>
+                <span>Prayer</span>
+            </div>
+            <div class="nav-item" data-view="focus">
+                <span class="nav-icon">📵</span>
+                <span>Focus</span>
+            </div>
+            <div class="nav-item" data-view="qibla">
+                <span class="nav-icon">🕋</span>
+                <span>Qibla</span>
+            </div>
+        </nav>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
